@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ems-app
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: ems-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ems-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ems-db
+          property: password
+
+databases:
+  - name: ems-db
+    databaseName: emsdb
+    user: emsuser
+    plan: free
